@@ -1,0 +1,4568 @@
+{
+  "name": "쇼츠 생성_fal.ai",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        432
+      ],
+      "id": "cecad0e7-8e25-476f-a9ef-56fc5fc4bf83",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://queue.fal.run/fal-ai/elevenlabs/tts/eleven-v3",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Key fac46802-51cb-4309-bd52-0fe506915192:1d1b2b462f4c174bdcb6a3142c9b599e"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"{{ $json.text }}\",\n  \"voice\": \"Brian\",\n  \"speed\": 1.1\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        816,
+        256
+      ],
+      "id": "681874c1-f747-4ad8-a3b5-1225936e84d4",
+      "name": "TTS - 생성 요청(fal.ai)"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit#gid=1794818536"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "대기"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        80,
+        176
+      ],
+      "id": "68bbcd71-9661-4eae-b45e-5911dc904715",
+      "name": "TTS - 시트 행 가져오기",
+      "executeOnce": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1325169279,
+          "mode": "list",
+          "cachedResultName": "프롬프트 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit#gid=1325169279"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -240,
+        432
+      ],
+      "id": "8e0f7623-cdf6-49a6-83ee-f0c9f72c4e7a",
+      "name": "자동화 프롬프트 가져오기",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1008,
+        256
+      ],
+      "id": "807afa7a-32a3-4673-8125-fb59d8732ab1",
+      "name": "TTS - 대기(30초)",
+      "webhookId": "64534745-7779-410b-b87d-97b05a29c47c"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.response_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Key fac46802-51cb-4309-bd52-0fe506915192:1d1b2b462f4c174bdcb6a3142c9b599e"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1216,
+        256
+      ],
+      "id": "85b95bca-17f9-4535-99fa-4b3e3c5ea522",
+      "name": "TTS - 결과 조회"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9a0e62c6-2927-40a0-96e6-7b0fbc21b97b",
+              "leftValue": "={{ $json.TTS }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        176
+      ],
+      "id": "d81e0f26-662d-4c2a-bb0a-55f8fcb06ecb",
+      "name": "TTS - 이미 생성?"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14K-RYq4p2L-mDHDWRkW_8_Ev0p4qTbFLbCehLmmjRSE/edit#gid=1794818536"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('TTS - 시트 행 가져오기').item.json.ID }}",
+            "TTS": "={{ $json.audio.url }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Narration",
+              "displayName": "Narration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TTS",
+              "displayName": "TTS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "BGM",
+              "displayName": "BGM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image1",
+              "displayName": "Image1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image2",
+              "displayName": "Image2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image3",
+              "displayName": "Image3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image4",
+              "displayName": "Image4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image5",
+              "displayName": "Image5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video1",
+              "displayName": "Video1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video2",
+              "displayName": "Video2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video3",
+              "displayName": "Video3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video4",
+              "displayName": "Video4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video5",
+              "displayName": "Video5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt1",
+              "displayName": "Image_Prompt1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt2",
+              "displayName": "Image_Prompt2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt3",
+              "displayName": "Image_Prompt3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt4",
+              "displayName": "Image_Prompt4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt5",
+              "displayName": "Image_Prompt5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video_final",
+              "displayName": "Video_final",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Youtube_Upload_URL",
+              "displayName": "Youtube_Upload_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1424,
+        256
+      ],
+      "id": "a54038ba-fc16-4d48-ac00-650e0f892396",
+      "name": "TTS - 시트 업데이트",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## 대본 오디오 생성\n",
+        "height": 560,
+        "width": 1616
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "ea636d33-e2f5-4223-8a24-e888f378e28d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('자동화 프롬프트 가져오기').item.json[\"Korean Number Correction Prompt\"] }}\n{{ $('TTS - 시트 행 가져오기').item.json.Narration }}",
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        496,
+        256
+      ],
+      "id": "78106c07-e9d3-484e-ba5d-659599c099db",
+      "name": "TTS - 한글 숫자 교정"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit#gid=1794818536"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "대기"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        80,
+        784
+      ],
+      "id": "d7614f46-ac78-42fe-8e57-687b934186e0",
+      "name": "BGM - 시트 행 가져오기",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "798d3fd2-356c-4d95-8176-52d4c2f0b166",
+              "leftValue": "={{ $json.BGM }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        784
+      ],
+      "id": "e91fbc17-4578-40f6-a55f-29a549d63efa",
+      "name": "BGM - 이미 생성?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://queue.fal.run/sonauto/v2/text-to-music",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Key 915ffc49-2878-4775-8caa-59bfa79ebf93:a3929190851aa5bd714d4f8fad3fab3e"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"prompt\": \"{{ $('자동화 프롬프트 가져오기').item.json[\"Background Music Prompt\"] }}{{ $('BGM - 시트 행 가져오기').item.json.Narration }}\",\n  \"prompt_strength\": 2,\n  \"balance_strength\": 0.7,\n  \"num_songs\": 1,\n  \"output_format\": \"mp3\",\n  \"bpm\": \"auto\"\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        496,
+        896
+      ],
+      "id": "0461fd7c-3a9d-4c61-ad01-59d64fbfb9d0",
+      "name": "BGM - 생성 요청(fal.ai)"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.response_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Key 915ffc49-2878-4775-8caa-59bfa79ebf93:a3929190851aa5bd714d4f8fad3fab3e"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        912,
+        896
+      ],
+      "id": "380ef188-b623-47d0-a656-784f4f2a1a54",
+      "name": "BGM - 결과 조회"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14K-RYq4p2L-mDHDWRkW_8_Ev0p4qTbFLbCehLmmjRSE/edit#gid=1794818536"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('BGM - 시트 행 가져오기').item.json.ID }}",
+            "BGM": "={{ $json.audio[0].url }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Narration",
+              "displayName": "Narration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TTS",
+              "displayName": "TTS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BGM",
+              "displayName": "BGM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image1",
+              "displayName": "Image1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image2",
+              "displayName": "Image2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image3",
+              "displayName": "Image3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image4",
+              "displayName": "Image4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image5",
+              "displayName": "Image5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video1",
+              "displayName": "Video1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video2",
+              "displayName": "Video2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video3",
+              "displayName": "Video3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video4",
+              "displayName": "Video4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video5",
+              "displayName": "Video5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt1",
+              "displayName": "Image_Prompt1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt2",
+              "displayName": "Image_Prompt2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt3",
+              "displayName": "Image_Prompt3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt4",
+              "displayName": "Image_Prompt4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt5",
+              "displayName": "Image_Prompt5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video_final",
+              "displayName": "Video_final",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Youtube_Upload_URL",
+              "displayName": "Youtube_Upload_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        896
+      ],
+      "id": "d9850dcf-a8bb-4cc0-9104-f2a3224b5fbd",
+      "name": "BGM - 시트 업데이트",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## 배경 음악 생성",
+        "height": 512,
+        "width": 1296,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        608
+      ],
+      "typeVersion": 1,
+      "id": "c739d767-7c98-4288-a74b-4a2ae25ed4c2",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "amount": 60
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        704,
+        896
+      ],
+      "id": "de300ec7-0a60-468c-95a0-d9a951ee0989",
+      "name": "BGM - 대기 60초",
+      "webhookId": "658626f6-6cf0-4bff-9f03-48471b7453e6"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"items\": [\n    { \"text\": \"string\" },\n    { \"text\": \"string\" },\n    { \"text\": \"string\" },\n    { \"text\": \"string\" },\n    { \"text\": \"string\" }\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        624,
+        1536
+      ],
+      "id": "05bc690b-2778-4c4f-a772-d24ddb77fd4e",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14K-RYq4p2L-mDHDWRkW_8_Ev0p4qTbFLbCehLmmjRSE/edit#gid=1794818536"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID",
+              "lookupValue": "={{ $json.ID }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1456,
+        1232
+      ],
+      "id": "633ec03e-7213-40ec-9ea7-f7334e39021e",
+      "name": "IMG - 시트 행 가져오기",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "73747a29-622f-4834-a089-cd4b74415a32",
+              "leftValue": "={{ $json.Image1 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1664,
+        1232
+      ],
+      "id": "0ae983a9-f0f1-4a1f-bf8f-21ddf9fcfba2",
+      "name": "IMG - 이미 생성?"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"items\" : [\n    {\n      \"idx\": 1,\n      \"text\" : {{ JSON.stringify($json.Image_Prompt1) }},\n      \"colName\": \"Image1\"\n    }\n  ]\n}\n ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1456,
+        1840
+      ],
+      "id": "a1f8779b-1a8e-4542-a910-e936b9bbe29c",
+      "name": "IMG - 요청용 JSON 구성(1개)"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"items\" : [\n    {\n      \"idx\": 1,\n      \"text\" : {{ JSON.stringify($json.Image_Prompt1) }},\n      \"colName\": \"Image1\"\n    },\n    {\n      \"idx\": 2,\n      \"text\" : {{ JSON.stringify($json.Image_Prompt2) }},\n      \"colName\": \"Image2\"\n    },\n    {\n      \"idx\": 3,\n      \"text\" : {{ JSON.stringify($json.Image_Prompt3) }},\n      \"colName\": \"Image3\"\n    },\n    {\n      \"idx\": 4,\n      \"text\" : {{ JSON.stringify($json.Image_Prompt4) }},\n      \"colName\": \"Image4\"\n    },\n    {\n      \"idx\": 5,\n      \"text\" : {{ JSON.stringify($json.Image_Prompt5) }},\n      \"colName\": \"Image5\"\n    }\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1472,
+        1568
+      ],
+      "id": "4db75374-2e3b-4e9b-80df-935090bf5148",
+      "name": "IMG - 요청용 JSON 구성(5개)"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        1568
+      ],
+      "id": "28326d33-e966-4150-b7fc-0ab8e53206d4",
+      "name": "IMG - 분할"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://queue.fal.run/fal-ai/recraft/v3/text-to-image",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Key 915ffc49-2878-4775-8caa-59bfa79ebf93:a3929190851aa5bd714d4f8fad3fab3e"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"prompt\": \"{{ $json.text }}\",\n  \"image_size\": \"portrait_16_9\",\n  \"style\": \"realistic_image\",\n  \"enable_safety_checker\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1904,
+        1568
+      ],
+      "id": "f0c702ca-8594-429c-a8b7-8cb62facf938",
+      "name": "IMG - 생성 요청(fal.ai)"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2112,
+        1568
+      ],
+      "id": "c8abaa7a-3c37-4be9-a08c-c978a9a33ae1",
+      "name": "IMG - 대기(10초)",
+      "webhookId": "8ef40658-032c-4db7-bd01-1b455364da3e"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.response_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Key 915ffc49-2878-4775-8caa-59bfa79ebf93:a3929190851aa5bd714d4f8fad3fab3e"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2320,
+        1568
+      ],
+      "id": "716bbd44-2abc-485c-bfc0-7ca788128f0a",
+      "name": "IMG - 결과 조회"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"{{ $('IMG - 분할').item.json.colName }}\": \"{{ $json.images[0].url }}\"\n}\n ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2528,
+        1568
+      ],
+      "id": "a93a6ea1-5f49-4dbb-9888-404ba609d4df",
+      "name": "IMG - JSON 구조 변경"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "# n8n Code (Python) node\nmerged = {}\n\n# 1) 모든 아이템의 json을 순서대로 병합 (뒤에 오는 값이 우선)\nfor item in items:\n    merged.update(item.get(\"json\", {}))\n# 2) ID 추가\nmerged[\"ID\"] = _('IMG - 시트 행 가져오기').first().json.ID\n\n# 3) 단일 아이템으로 반환\nreturn [{\"json\": merged}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2736,
+        1568
+      ],
+      "id": "73a42310-9993-4381-9f78-23f50d257088",
+      "name": "IMG - JSON 병합 및 ID추가"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit#gid=1794818536"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Narration",
+              "displayName": "Narration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TTS",
+              "displayName": "TTS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BGM",
+              "displayName": "BGM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image1",
+              "displayName": "Image1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image2",
+              "displayName": "Image2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image3",
+              "displayName": "Image3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image4",
+              "displayName": "Image4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image5",
+              "displayName": "Image5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video1",
+              "displayName": "Video1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video2",
+              "displayName": "Video2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video3",
+              "displayName": "Video3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video4",
+              "displayName": "Video4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video5",
+              "displayName": "Video5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt1",
+              "displayName": "Image_Prompt1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt2",
+              "displayName": "Image_Prompt2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt3",
+              "displayName": "Image_Prompt3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt4",
+              "displayName": "Image_Prompt4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt5",
+              "displayName": "Image_Prompt5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video_final",
+              "displayName": "Video_final",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Youtube_Upload_URL",
+              "displayName": "Youtube_Upload_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2944,
+        1568
+      ],
+      "id": "f7dadd56-df07-4e5e-91bf-682dd8cbca66",
+      "name": "IMG - 시트 업데이트",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit#gid=1794818536"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "대기"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        1248
+      ],
+      "id": "8e382328-eb49-4c3c-ac74-234fc6171e8c",
+      "name": "IMG_PROMPT - 시트 행 가져오기",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5d5e3d8c-ba27-41bd-967b-5be6c0015de6",
+              "leftValue": "={{ $json.Image_Prompt1 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        272,
+        1248
+      ],
+      "id": "e589d29f-fa11-4b12-8b9f-9290cf13153d",
+      "name": "IMG_PROMPT - 이미 생성?"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('자동화 프롬프트 가져오기').item.json[\"Image Prompt\"] }}\n{{ $('IMG_PROMPT - 시트 행 가져오기').item.json.Narration }}",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        480,
+        1344
+      ],
+      "id": "233e3e39-93f9-4666-a0b5-3260d0705447",
+      "name": "IMG_PROMPT - 이미지 프롬프트 생성"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14K-RYq4p2L-mDHDWRkW_8_Ev0p4qTbFLbCehLmmjRSE/edit#gid=1794818536"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('IMG_PROMPT - 시트 행 가져오기').item.json.ID }}",
+            "Image_Prompt1": "={{ $json.output.items[0].text }}",
+            "Image_Prompt2": "={{ $json.output.items[1].text }}",
+            "Image_Prompt3": "={{ $json.output.items[2].text }}",
+            "Image_Prompt4": "={{ $json.output.items[3].text }}",
+            "Image_Prompt5": "={{ $json.output.items[4].text }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Narration",
+              "displayName": "Narration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TTS",
+              "displayName": "TTS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BGM",
+              "displayName": "BGM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image1",
+              "displayName": "Image1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image2",
+              "displayName": "Image2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image3",
+              "displayName": "Image3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image4",
+              "displayName": "Image4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image5",
+              "displayName": "Image5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video1",
+              "displayName": "Video1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video2",
+              "displayName": "Video2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video3",
+              "displayName": "Video3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video4",
+              "displayName": "Video4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video5",
+              "displayName": "Video5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt1",
+              "displayName": "Image_Prompt1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt2",
+              "displayName": "Image_Prompt2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt3",
+              "displayName": "Image_Prompt3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt4",
+              "displayName": "Image_Prompt4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt5",
+              "displayName": "Image_Prompt5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video_final",
+              "displayName": "Video_final",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Youtube_Upload_URL",
+              "displayName": "Youtube_Upload_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        832,
+        1344
+      ],
+      "id": "f4403730-109a-400e-b9c1-b25aaf265721",
+      "name": "IMG_PROMPT - 시트 업데이트",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## 이미지 프롬프트 생성",
+        "height": 448,
+        "width": 1024,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        1184
+      ],
+      "typeVersion": 1,
+      "id": "d05a243c-5217-4d9a-92a6-66276c06f772",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## 이미지 생성\n",
+        "height": 688,
+        "width": 1872
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1344,
+        1136
+      ],
+      "typeVersion": 1,
+      "id": "d8b3fa8c-4922-4966-a861-f72ecc0273be",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        496,
+        448
+      ],
+      "id": "01f38f78-5d14-4aef-aec1-be23e4921a84",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "0d2UBpZ61GCldaSg",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        1536
+      ],
+      "id": "f5eef7cc-912b-46d8-8fb5-2aeb378cb686",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "0d2UBpZ61GCldaSg",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit#gid=1794818536"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID",
+              "lookupValue": "={{ $('IMG_PROMPT - 시트 행 가져오기').item.json.ID }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1920,
+        368
+      ],
+      "id": "06326e14-98a2-43ce-a24a-f3deb5513113",
+      "name": "VIDEO - 시트 행 가져오기",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "493d76d6-6cc6-45e4-b390-22e1df144a79",
+              "leftValue": "={{ $json.Video1 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2176,
+        368
+      ],
+      "id": "90338fe2-9c8f-4b98-9570-089c9dfed373",
+      "name": "VIDEO - 이미 생성?"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"items\": [\n    {\n      \"idx\": 1,\n      \"text\": {{ JSON.stringify($json.Image_Prompt1) }},\n      \"image_URL\": \"{{ $json.Image1 }}\",\n      \"colName\": \"Video1\"\n    }\n  ]\n}\n ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2048,
+        976
+      ],
+      "id": "43fd21f6-7896-4db1-8731-9dee62971883",
+      "name": "VIDEO - 요청용 JSON 구성(테스트용 1개)"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2320,
+        688
+      ],
+      "id": "ec8c4714-5844-4a11-b1fd-8e6d2548c1f1",
+      "name": "VIDEO - 분할"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://queue.fal.run/fal-ai/kling-video/v2.5-turbo/standard/image-to-video",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Key 915ffc49-2878-4775-8caa-59bfa79ebf93:a3929190851aa5bd714d4f8fad3fab3e"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"prompt\": \"{{ $json.text }}\",\n  \"image_url\": \"{{ $json.image_URL }}\",\n  \"duration\": \"5\",\n  \"negative_prompt\": \"blur, distort, and low quality\",\n  \"cfg_scale\": 0.5\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2528,
+        688
+      ],
+      "id": "1d28833e-b2fb-46ec-8f26-28a1d22698dd",
+      "name": "VIDEO - 생성 요청(fal.ai)"
+    },
+    {
+      "parameters": {
+        "amount": 200
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2736,
+        688
+      ],
+      "id": "b800c37c-65e8-4968-b2a8-864a353e9cdf",
+      "name": "VIDEO - 대기(200초)",
+      "webhookId": "41319444-f3cf-4c9a-a957-d5014d76cbc5"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.response_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Key 915ffc49-2878-4775-8caa-59bfa79ebf93:a3929190851aa5bd714d4f8fad3fab3e"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2976,
+        688
+      ],
+      "id": "c70810e8-8db6-4e32-9c98-8679e61b8c18",
+      "name": "VIDEO - 결과 조회"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n \"{{ $('VIDEO - 분할').item.json.colName }}\": \"{{ $json.video.url }}\"\n}\n ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3184,
+        688
+      ],
+      "id": "e12e3637-3bea-4539-9838-1c4de8d96ccd",
+      "name": "VIDEO - JSON 구조 변경"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# n8n Code (Python) node\nmerged = {}\n\n# 1) 모든 아이템의 json을 순서대로 병합 (뒤에 오는 값이 우선)\nfor item in items:\n    merged.update(item.get(\"json\", {}))\n# 2) ID 추가\nmerged[\"ID\"] = _('VIDEO - 시트 행 가져오기').first().json.ID\n\n# 3) 단일 아이템으로 반환\nreturn [{\"json\": merged}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3392,
+        688
+      ],
+      "id": "1309ab06-425e-4880-8f89-0ac731780992",
+      "name": "VIDEO - JSON 병합 및 ID 추가"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit#gid=1794818536"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Narration",
+              "displayName": "Narration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TTS",
+              "displayName": "TTS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "BGM",
+              "displayName": "BGM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image1",
+              "displayName": "Image1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image2",
+              "displayName": "Image2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image3",
+              "displayName": "Image3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image4",
+              "displayName": "Image4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image5",
+              "displayName": "Image5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video1",
+              "displayName": "Video1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video2",
+              "displayName": "Video2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video3",
+              "displayName": "Video3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video4",
+              "displayName": "Video4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video5",
+              "displayName": "Video5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt1",
+              "displayName": "Image_Prompt1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt2",
+              "displayName": "Image_Prompt2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt3",
+              "displayName": "Image_Prompt3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt4",
+              "displayName": "Image_Prompt4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image_Prompt5",
+              "displayName": "Image_Prompt5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video_final",
+              "displayName": "Video_final",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Youtube_Upload_URL",
+              "displayName": "Youtube_Upload_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3600,
+        688
+      ],
+      "id": "f7a06b7e-7281-4cf0-81ef-288e23e22d69",
+      "name": "VIDEO - 시트 업데이트",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"items\": [\n    {\n      \"idx\": 1,\n      \"text\": {{ JSON.stringify($json.Image_Prompt1) }},\n      \"image_URL\": \"{{ $json.Image1 }}\",\n      \"colName\": \"Video1\"\n    },\n    {\n      \"idx\": 2,\n      \"text\": {{ JSON.stringify($json.Image_Prompt2) }},\n      \"image_URL\": \"{{ $json.Image2 }}\",\n      \"colName\": \"Video2\"\n    },\n    {\n      \"idx\": 3,\n      \"text\": {{ JSON.stringify($json.Image_Prompt3) }},\n      \"image_URL\": \"{{ $json.Image3 }}\",\n      \"colName\": \"Video3\"\n    },\n    {\n      \"idx\": 4,\n      \"text\": {{ JSON.stringify($json.Image_Prompt4) }},\n      \"image_URL\": \"{{ $json.Image4 }}\",\n      \"colName\": \"Video4\"\n    },\n    {\n      \"idx\": 5,\n      \"text\": {{ JSON.stringify($json.Image_Prompt5) }},\n      \"image_URL\": \"{{ $json.Image5 }}\",\n      \"colName\": \"Video5\"\n    }\n  ]\n}\n ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2064,
+        688
+      ],
+      "id": "bb8d25ee-1cc4-46bf-8ae7-4b7fc3331085",
+      "name": "VIDEO - 요청용 JSON 구성(전체 5개)"
+    },
+    {
+      "parameters": {
+        "content": "## 비디오 생성",
+        "height": 624,
+        "width": 2000,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1808,
+        320
+      ],
+      "typeVersion": 1,
+      "id": "6c970641-45e6-4ad4-b798-cff56e524f37",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Quiz1\":       { \"type\": \"string\" },\n    \"Ans1\":     { \"type\": \"string\", \"enum\": [\"O\",\"X\"] },\n    \"Exp1\":     { \"type\": \"string\" },\n    \"Quiz2\":       { \"type\": \"string\" },\n    \"Option_A\": { \"type\": \"string\" },\n    \"Option_B\": { \"type\": \"string\" },\n    \"Option_C\": { \"type\": \"string\" },\n    \"Option_D\": { \"type\": \"string\" },\n    \"Ans2\":     { \"type\": \"string\", \"enum\": [\"A\",\"B\",\"C\",\"D\"] },\n    \"Exp2\":     { \"type\": \"string\" }\n  },\n  \"required\": [\"Quiz1\",\"Ans1\",\"Exp1\",\"Quiz2\",\"Option_A\",\"Option_B\",\"Option_C\",\"Option_D\",\"Ans2\",\"Exp2\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        624,
+        2144
+      ],
+      "id": "3fab9c01-720f-41ea-9392-2c3506bdbd87",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "content": "## 퀴즈 프롬프트 생성",
+        "height": 560,
+        "width": 1024,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        1744
+      ],
+      "typeVersion": 1,
+      "id": "74aa56e2-903d-4769-bf54-23bee5d1b2f2",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        2144
+      ],
+      "id": "e7b66a1c-3667-451b-acad-293a725afbd3",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "0d2UBpZ61GCldaSg",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit#gid=1794818536"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "대기"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        1808
+      ],
+      "id": "87da8b27-f2f1-4bb5-b359-cbd8a6f69b5b",
+      "name": "QUIZ_PROMPT - 시트 행 가져오기",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5d5e3d8c-ba27-41bd-967b-5be6c0015de6",
+              "leftValue": "={{ $json.Quiz1 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        272,
+        1808
+      ],
+      "id": "b676439a-cc75-4752-8f2a-dbc54a1e058d",
+      "name": "QUIZ_PROMPT - 이미 생성?"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('자동화 프롬프트 가져오기').item.json['Quiz Prompt'] }}\n{{ $('QUIZ_PROMPT - 시트 행 가져오기').item.json.Narration }}",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        480,
+        1952
+      ],
+      "id": "5703472d-567e-4aa6-bab8-9b1704eccc11",
+      "name": "QUIZ_PROMPT - 퀴즈 생성"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 3,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2448,
+        -176
+      ],
+      "id": "93928d4a-666d-4d12-821b-5e45208ff12f",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit#gid=1794818536"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID",
+              "lookupValue": "={{ $json.ID }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2656,
+        -160
+      ],
+      "id": "e40bd248-c779-472f-b76b-72fab2ad9f4f",
+      "name": "Edit - 시트 행 가져오기",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "01e2d3ff-c915-4c00-8e37-47d678b21a87",
+              "leftValue": "={{ $json.Video_final }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2864,
+        -160
+      ],
+      "id": "196e5057-e139-4950-a38b-090d656a5af4",
+      "name": "Edit - 이미 생성?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.creatomate.com/v2/renders",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"template_id\": \"e0ee74fc-2e8e-48cc-bc85-f5e9c23dae29\",\n  \"modifications\": {\n    \"Narration.source\": \"{{ $json.TTS }}\",\n    \"Video1.source\": \"{{ $json.Video1 }}\",\n    \"Video2.source\": \"{{ $json.Video2 }}\",\n    \"Video3.source\": \"{{ $json.Video3 }}\",\n    \"Video4.source\": \"{{ $json.Video4 }}\",\n    \"Video5.source\": \"{{ $json.Video5 }}\",\n    \"Background_Music.source\": \"{{ $json.BGM }}\",\n    \"Title.text\": \"{{ $json.Title }}\",\n    \"Title1.text\": \"{{ $json.Title.split(' ').slice(0, 3).join(' ') }}\",\n    \"Title2.text\": \"{{ $json.Title.split(' ').slice(3).join(' ') }}\"\n  }\n} \n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3088,
+        0
+      ],
+      "id": "1e4c1804-e077-445b-b8ee-8fad55c19b6c",
+      "name": "Edit - 영상 편집 요청(Creatomate)"
+    },
+    {
+      "parameters": {
+        "amount": 200
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3296,
+        0
+      ],
+      "id": "bb35f3b9-d8b5-48a5-b47d-6b27d71306d1",
+      "name": "Edit - 대기(200초)",
+      "webhookId": "d0fc0261-414f-4418-a6c3-cecab9572d7d"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14K-RYq4p2L-mDHDWRkW_8_Ev0p4qTbFLbCehLmmjRSE/edit#gid=1794818536"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Video_final": "={{ $json.url }}",
+            "ID": "={{ $('Edit - 시트 행 가져오기').item.json.ID }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Narration",
+              "displayName": "Narration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TTS",
+              "displayName": "TTS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BGM",
+              "displayName": "BGM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image1",
+              "displayName": "Image1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image2",
+              "displayName": "Image2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image3",
+              "displayName": "Image3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image4",
+              "displayName": "Image4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image5",
+              "displayName": "Image5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video1",
+              "displayName": "Video1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video2",
+              "displayName": "Video2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video3",
+              "displayName": "Video3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video4",
+              "displayName": "Video4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video5",
+              "displayName": "Video5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt1",
+              "displayName": "Image_Prompt1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt2",
+              "displayName": "Image_Prompt2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt3",
+              "displayName": "Image_Prompt3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt4",
+              "displayName": "Image_Prompt4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt5",
+              "displayName": "Image_Prompt5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video_final",
+              "displayName": "Video_final",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Youtube_Upload_URL",
+              "displayName": "Youtube_Upload_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3504,
+        0
+      ],
+      "id": "36789409-f826-47c9-9e87-433ec39b48ef",
+      "name": "Edit - 시트 업데이트",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## 영상 편집(Creatomate)",
+        "height": 464,
+        "width": 1152,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2560,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "988c284d-4401-46c3-9b52-714d06d85856",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        544,
+        1792
+      ],
+      "id": "6ba3942c-329c-4d4a-a2bb-9c8cfd2507e7",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14K-RYq4p2L-mDHDWRkW_8_Ev0p4qTbFLbCehLmmjRSE/edit#gid=1794818536"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('QUIZ_PROMPT - 시트 행 가져오기').item.json.ID }}",
+            "Quiz1": "={{ $json.output.properties.Quiz1.type }}",
+            "Ans1": "={{ $json.output.properties.Ans1.enum[0] }}",
+            "Exp1": "={{ $json.output.properties.Exp1.type }}",
+            "Quiz2": "={{ $json.output.properties.Quiz2.type }}",
+            "Option_A": "={{ $json.output.properties.Option_A.type }}",
+            "Option_B": "={{ $json.output.properties.Option_B.type }}",
+            "Option_C": "={{ $json.output.properties.Option_C.type }}",
+            "Option_D": "={{ $json.output.properties.Option_D.type }}",
+            "Ans2": "={{ $json.output.properties.Ans2.enum[0] }}",
+            "Exp2": "={{ $json.output.properties.Exp2.type }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Narration",
+              "displayName": "Narration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TTS",
+              "displayName": "TTS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BGM",
+              "displayName": "BGM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image1",
+              "displayName": "Image1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image2",
+              "displayName": "Image2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image3",
+              "displayName": "Image3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image4",
+              "displayName": "Image4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image5",
+              "displayName": "Image5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video1",
+              "displayName": "Video1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video2",
+              "displayName": "Video2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video3",
+              "displayName": "Video3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video4",
+              "displayName": "Video4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video5",
+              "displayName": "Video5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt1",
+              "displayName": "Image_Prompt1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt2",
+              "displayName": "Image_Prompt2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt3",
+              "displayName": "Image_Prompt3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt4",
+              "displayName": "Image_Prompt4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt5",
+              "displayName": "Image_Prompt5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video_final",
+              "displayName": "Video_final",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Youtube_Upload_URL",
+              "displayName": "Youtube_Upload_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quiz1",
+              "displayName": "Quiz1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ans1",
+              "displayName": "Ans1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Exp1",
+              "displayName": "Exp1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quiz2",
+              "displayName": "Quiz2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Option_A",
+              "displayName": "Option_A",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Option_B",
+              "displayName": "Option_B",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Option_C",
+              "displayName": "Option_C",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Option_D",
+              "displayName": "Option_D",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ans2",
+              "displayName": "Ans2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Exp2",
+              "displayName": "Exp2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        832,
+        1952
+      ],
+      "id": "c339c670-9915-4b0d-9abb-2ec4063db413",
+      "name": "QUIZ_PROMPT - 시트 업데이트",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit#gid=1794818536"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID",
+              "lookupValue": "={{ $json.ID }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3888,
+        -176
+      ],
+      "id": "584f7f1c-9bbf-46d0-816d-361b41af0d0b",
+      "name": "YOUTUBE - 시트 행 가져오기",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "71f0217c-8636-4916-aa8a-c24e68be968b",
+              "leftValue": "={{ $json.Youtube_Upload_URL }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4096,
+        -176
+      ],
+      "id": "ff31cf69-684d-4948-ae03-a54d4133f7f8",
+      "name": "YOUTUBE - 이미 생성?"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.Video_final }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4464,
+        -16
+      ],
+      "id": "8a66cad0-bbc9-4a0b-acbb-4eecb0591bf6",
+      "name": "YOUTUBE - 영상 파일 가져오기"
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $json.Title }}",
+        "regionCode": "KR",
+        "categoryId": "27",
+        "options": {
+          "privacyStatus": "unlisted"
+        }
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        4672,
+        -16
+      ],
+      "id": "3c35fb5a-2555-4056-855f-5b6c6be4c25b",
+      "name": "YOUTUBE - 비디오 업로드",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "0phPtkweXea7mR5t",
+          "name": "YouTube account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts 자동화 Template",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EIM0AI4LlA6bK-lFimrRhYbkOn6MXtaStLUHOguLHKs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1794818536,
+          "mode": "list",
+          "cachedResultName": "Youtube 자동화 시트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14K-RYq4p2L-mDHDWRkW_8_Ev0p4qTbFLbCehLmmjRSE/edit#gid=1794818536"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('YOUTUBE - 시트 행 가져오기').item.json.ID }}",
+            "Status": "업로드 완료",
+            "Youtube_Upload_URL": "=https://www.youtube.com/shorts/{{ $json.uploadId }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Narration",
+              "displayName": "Narration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "TTS",
+              "displayName": "TTS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BGM",
+              "displayName": "BGM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image1",
+              "displayName": "Image1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image2",
+              "displayName": "Image2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image3",
+              "displayName": "Image3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image4",
+              "displayName": "Image4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image5",
+              "displayName": "Image5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video1",
+              "displayName": "Video1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video2",
+              "displayName": "Video2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video3",
+              "displayName": "Video3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video4",
+              "displayName": "Video4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video5",
+              "displayName": "Video5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt1",
+              "displayName": "Image_Prompt1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt2",
+              "displayName": "Image_Prompt2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt3",
+              "displayName": "Image_Prompt3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt4",
+              "displayName": "Image_Prompt4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image_Prompt5",
+              "displayName": "Image_Prompt5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video_final",
+              "displayName": "Video_final",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Youtube_Upload_URL",
+              "displayName": "Youtube_Upload_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4880,
+        -16
+      ],
+      "id": "72f7c484-88f2-434e-969f-9a6b3fc6685b",
+      "name": "YOUTUBE - 시트 업데이트",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3ceDUpZ4JruMYQqq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## YOUTUBE 영상 업로드",
+        "height": 464,
+        "width": 1312,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3776,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "745dc175-d0e6-4b0e-856a-310fe8d16c07",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        4448,
+        -192
+      ],
+      "id": "bff70a19-8b03-418f-bd4f-262302626898",
+      "name": "No Operation, do nothing1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "자동화 프롬프트 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TTS - 생성 요청(fal.ai)": {
+      "main": [
+        [
+          {
+            "node": "TTS - 대기(30초)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TTS - 시트 행 가져오기": {
+      "main": [
+        [
+          {
+            "node": "TTS - 이미 생성?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "자동화 프롬프트 가져오기": {
+      "main": [
+        [
+          {
+            "node": "TTS - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "BGM - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "IMG_PROMPT - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "QUIZ_PROMPT - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TTS - 대기(30초)": {
+      "main": [
+        [
+          {
+            "node": "TTS - 결과 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TTS - 결과 조회": {
+      "main": [
+        [
+          {
+            "node": "TTS - 시트 업데이트",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TTS - 이미 생성?": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "TTS - 한글 숫자 교정",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TTS - 시트 업데이트": {
+      "main": [
+        [
+          {
+            "node": "TTS - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TTS - 한글 숫자 교정": {
+      "main": [
+        [
+          {
+            "node": "TTS - 생성 요청(fal.ai)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BGM - 시트 행 가져오기": {
+      "main": [
+        [
+          {
+            "node": "BGM - 이미 생성?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BGM - 이미 생성?": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "BGM - 생성 요청(fal.ai)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BGM - 생성 요청(fal.ai)": {
+      "main": [
+        [
+          {
+            "node": "BGM - 대기 60초",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BGM - 결과 조회": {
+      "main": [
+        [
+          {
+            "node": "BGM - 시트 업데이트",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BGM - 시트 업데이트": {
+      "main": [
+        [
+          {
+            "node": "BGM - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BGM - 대기 60초": {
+      "main": [
+        [
+          {
+            "node": "BGM - 결과 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "IMG_PROMPT - 이미지 프롬프트 생성",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG - 시트 행 가져오기": {
+      "main": [
+        [
+          {
+            "node": "IMG - 이미 생성?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG - 이미 생성?": {
+      "main": [
+        [
+          {
+            "node": "VIDEO - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IMG - 요청용 JSON 구성(5개)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG - 요청용 JSON 구성(5개)": {
+      "main": [
+        [
+          {
+            "node": "IMG - 분할",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG - 분할": {
+      "main": [
+        [
+          {
+            "node": "IMG - 생성 요청(fal.ai)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG - 생성 요청(fal.ai)": {
+      "main": [
+        [
+          {
+            "node": "IMG - 대기(10초)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG - 대기(10초)": {
+      "main": [
+        [
+          {
+            "node": "IMG - 결과 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG - 결과 조회": {
+      "main": [
+        [
+          {
+            "node": "IMG - JSON 구조 변경",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG - JSON 구조 변경": {
+      "main": [
+        [
+          {
+            "node": "IMG - JSON 병합 및 ID추가",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG - JSON 병합 및 ID추가": {
+      "main": [
+        [
+          {
+            "node": "IMG - 시트 업데이트",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG - 시트 업데이트": {
+      "main": [
+        [
+          {
+            "node": "IMG - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG_PROMPT - 시트 행 가져오기": {
+      "main": [
+        [
+          {
+            "node": "IMG_PROMPT - 이미 생성?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG_PROMPT - 이미 생성?": {
+      "main": [
+        [
+          {
+            "node": "IMG - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IMG_PROMPT - 이미지 프롬프트 생성",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG_PROMPT - 이미지 프롬프트 생성": {
+      "main": [
+        [
+          {
+            "node": "IMG_PROMPT - 시트 업데이트",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMG_PROMPT - 시트 업데이트": {
+      "main": [
+        [
+          {
+            "node": "IMG_PROMPT - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "TTS - 한글 숫자 교정",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "IMG_PROMPT - 이미지 프롬프트 생성",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VIDEO - 시트 행 가져오기": {
+      "main": [
+        [
+          {
+            "node": "VIDEO - 이미 생성?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VIDEO - 이미 생성?": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ],
+        [
+          {
+            "node": "VIDEO - 요청용 JSON 구성(전체 5개)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VIDEO - 분할": {
+      "main": [
+        [
+          {
+            "node": "VIDEO - 생성 요청(fal.ai)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VIDEO - 생성 요청(fal.ai)": {
+      "main": [
+        [
+          {
+            "node": "VIDEO - 대기(200초)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VIDEO - 대기(200초)": {
+      "main": [
+        [
+          {
+            "node": "VIDEO - 결과 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VIDEO - 결과 조회": {
+      "main": [
+        [
+          {
+            "node": "VIDEO - JSON 구조 변경",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VIDEO - JSON 구조 변경": {
+      "main": [
+        [
+          {
+            "node": "VIDEO - JSON 병합 및 ID 추가",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VIDEO - JSON 병합 및 ID 추가": {
+      "main": [
+        [
+          {
+            "node": "VIDEO - 시트 업데이트",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VIDEO - 시트 업데이트": {
+      "main": [
+        [
+          {
+            "node": "VIDEO - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VIDEO - 요청용 JSON 구성(전체 5개)": {
+      "main": [
+        [
+          {
+            "node": "VIDEO - 분할",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "QUIZ_PROMPT - 퀴즈 생성",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "QUIZ_PROMPT - 퀴즈 생성",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QUIZ_PROMPT - 시트 행 가져오기": {
+      "main": [
+        [
+          {
+            "node": "QUIZ_PROMPT - 이미 생성?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QUIZ_PROMPT - 이미 생성?": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "QUIZ_PROMPT - 퀴즈 생성",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QUIZ_PROMPT - 퀴즈 생성": {
+      "main": [
+        [
+          {
+            "node": "QUIZ_PROMPT - 시트 업데이트",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Edit - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit - 시트 행 가져오기": {
+      "main": [
+        [
+          {
+            "node": "Edit - 이미 생성?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit - 이미 생성?": {
+      "main": [
+        [
+          {
+            "node": "YOUTUBE - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit - 영상 편집 요청(Creatomate)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit - 영상 편집 요청(Creatomate)": {
+      "main": [
+        [
+          {
+            "node": "Edit - 대기(200초)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit - 대기(200초)": {
+      "main": [
+        [
+          {
+            "node": "Edit - 시트 업데이트",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit - 시트 업데이트": {
+      "main": [
+        [
+          {
+            "node": "Edit - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QUIZ_PROMPT - 시트 업데이트": {
+      "main": [
+        [
+          {
+            "node": "QUIZ_PROMPT - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YOUTUBE - 시트 행 가져오기": {
+      "main": [
+        [
+          {
+            "node": "YOUTUBE - 이미 생성?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YOUTUBE - 이미 생성?": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "YOUTUBE - 영상 파일 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YOUTUBE - 영상 파일 가져오기": {
+      "main": [
+        [
+          {
+            "node": "YOUTUBE - 비디오 업로드",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YOUTUBE - 비디오 업로드": {
+      "main": [
+        [
+          {
+            "node": "YOUTUBE - 시트 업데이트",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YOUTUBE - 시트 업데이트": {
+      "main": [
+        [
+          {
+            "node": "YOUTUBE - 시트 행 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "88be0b69-b81d-44f8-9f78-da49c565e306",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "080377b41f83488bed2c06db9268df3508df505a020eb63fe4b3cc71d3faed0b"
+  },
+  "id": "ZdIjCaN5eRYZpEDC",
+  "tags": []
+}
